@@ -26,12 +26,13 @@ class FeedTrixSettings
         'attribution' => ['ATTRIBUTION', 1],
         'json_ld' => ['JSONLD', 1],
         'faq_tab' => ['FAQ', 0],
+        'webmcp' => ['WEBMCP', 1],
     ];
 
     /** @var string[] klucze Configuration usuwane przy odinstalowaniu */
     public static $keys = [
         'FEEDTRIX_ENDPOINT', 'FEEDTRIX_SHOP_ID', 'FEEDTRIX_API_KEY', 'FEEDTRIX_INDEXNOW_KEY',
-        'FEEDTRIX_LLMS', 'FEEDTRIX_BOTS', 'FEEDTRIX_ATTRIBUTION', 'FEEDTRIX_JSONLD', 'FEEDTRIX_FAQ',
+        'FEEDTRIX_LLMS', 'FEEDTRIX_BOTS', 'FEEDTRIX_ATTRIBUTION', 'FEEDTRIX_JSONLD', 'FEEDTRIX_FAQ', 'FEEDTRIX_WEBMCP',
         'FEEDTRIX_PRODUCT_TTL', 'FEEDTRIX_LLMS_TTL', 'FEEDTRIX_JSONLD_GEN', 'FEEDTRIX_LLMS_PAGES', 'FEEDTRIX_ACCOUNT',
         'FEEDTRIX_NONCE', 'FEEDTRIX_REMOTE_CONFIG', 'FEEDTRIX_LLMS_STALE', // starsze wersje
         'FEEDTRIX_BOT_HITS', 'FEEDTRIX_BOT_SENT_AT', 'FEEDTRIX_SUMMARY',
@@ -143,6 +144,11 @@ class FeedTrixSettings
     public static function jsonLdEnabled()
     {
         return self::enabled('json_ld');
+    }
+
+    public static function webMcpEnabled()
+    {
+        return self::enabled('webmcp');
     }
 
     public static function faqTabEnabled()

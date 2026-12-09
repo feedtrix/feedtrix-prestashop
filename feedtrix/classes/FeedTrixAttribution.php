@@ -27,7 +27,7 @@ class FeedTrixAttribution
     public static $domains = ['chatgpt.com', 'openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com', 'meta.ai'];
 
     /** @var string[] */
-    private static $media = ['llms_txt', 'llms_full', 'json_ld', 'mcp', 'organic_ai_referral'];
+    private static $media = ['llms_txt', 'llms_full', 'json_ld', 'mcp', 'webmcp', 'organic_ai_referral'];
 
     /** @var int[] orders to report after the response is sent */
     private static $queue = [];

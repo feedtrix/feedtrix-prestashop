@@ -26,7 +26,7 @@ require_once __DIR__ . '/classes/FeedTrixResponse.php';
 
 class FeedTrix extends Module
 {
-    public const VERSION = '1.4.0';
+    public const VERSION = '1.5.0';
 
     /** FeedTrix API message languages (Accept-Language); the API picks the best available one, English by default. */
     public const API_LANGUAGES = ['pl', 'en', 'de', 'es', 'fr', 'it'];
@@ -57,7 +57,7 @@ class FeedTrix extends Module
     {
         $this->name = 'feedtrix';
         $this->tab = 'seo';
-        $this->version = '1.4.0';
+        $this->version = '1.5.0';
         $this->author = 'FeedTrix';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -268,7 +268,34 @@ class FeedTrix extends Module
 
     public function hookDisplayBeforeBodyClosingTag()
     {
-        return FeedTrixAttribution::script();
+        return FeedTrixAttribution::script() . $this->webMcpScript();
+    }
+
+    /** WebMCP: config and the tools script (views/js/webmcp.js) for AI agents in the browser. */
+    private function webMcpScript()
+    {
+        if (!FeedTrixSettings::webMcpEnabled()) {
+            return '';
+        }
+        $link = $this->context->link;
+        $pages = [];
+        foreach (['conditions' => (int) Configuration::get('PS_CONDITIONS_CMS_ID')] as $name => $idCms) {
+            if ($idCms > 0) {
+                $pages[$name] = $link->getCMSLink($idCms);
+            }
+        }
+        $pages['contact'] = $link->getPageLink('contact');
+        $config = [
+            'store' => (string) Configuration::get('PS_SHOP_NAME'),
+            'api' => $link->getModuleLink($this->name, 'webmcp', [], true),
+            'token' => Tools::getToken(false),
+            'currency' => $this->context->currency->iso_code,
+            'checkout' => $link->getPageLink('order'),
+            'pages' => $pages,
+        ];
+
+        return '<script>window.feedtrixWebMcp=' . json_encode($config, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';</script>'
+            . '<script src="' . htmlspecialchars($this->_path . 'views/js/webmcp.js?v=' . self::VERSION, ENT_QUOTES, 'UTF-8') . '" defer></script>';
     }
 
     public function hookActionValidateOrder($params)
@@ -311,6 +338,11 @@ class FeedTrix extends Module
                 'title' => $this->l('Show the questions and answers tab on product pages'),
                 'description' => $this->l('A visible tab with questions and answers prepared by FeedTrix.'),
                 'icon' => 'faq_tab',
+            ],
+            'webmcp' => [
+                'title' => $this->l('Tools for AI agents in the browser (WebMCP)'),
+                'description' => $this->l('AI agents in the browser can search products and add them to the cart through store tools instead of clicking. The customer always confirms payment.'),
+                'icon' => 'webmcp',
             ],
         ];
     }
@@ -441,15 +473,16 @@ class FeedTrix extends Module
      */
     private function summary()
     {
+        $locale = (string) $this->context->language->iso_code;
         $cached = json_decode((string) FeedTrixSettings::get('SUMMARY', ''), true);
-        if (is_array($cached) && isset($cached['at'], $cached['data']) && time() - (int) $cached['at'] < 120) {
+        if (is_array($cached) && isset($cached['at'], $cached['data']) && ($cached['locale'] ?? '') === $locale && time() - (int) $cached['at'] < 120) {
             return $cached['data'];
         }
-        $response = FeedTrixApi::signedPost('/plugin/summary', [], 5);
+        $response = FeedTrixApi::signedPost('/plugin/summary', ['locale' => $locale], 5);
         if (200 !== $response['status'] || !is_array($response['data'])) {
             return null;
         }
-        FeedTrixSettings::set('SUMMARY', json_encode(['at' => time(), 'data' => $response['data']]));
+        FeedTrixSettings::set('SUMMARY', json_encode(['at' => time(), 'locale' => $locale, 'data' => $response['data']]));
 
         return $response['data'];
     }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- WebMCP: tools for AI agents in the browser (search products, product details, categories, compare, cart, discount codes, checkout page). The agent never pays: the customer confirms the order. New switch in Settings, on by default.
+- Sales from AI: carts changed by an AI agent count as sales from AI (webmcp).
+- Catalog gaps on the Overview tab are shown in the back office language.
+
 ## 1.4.0
 
 - Meta catalog feed (XML) for Facebook, Instagram and the Meta AI shopping assistant (Muse), shown with the other feed URLs.
