@@ -27,6 +27,8 @@ class FeedTrixBots
         'CCBot' => 'CCBot',
         'Bytespider' => 'Bytespider',
         'meta-externalagent' => 'Meta-ExternalAgent',
+        'meta-externalfetcher' => 'Meta-ExternalFetcher',
+        'meta-webindexer' => 'meta-webindexer',
     ];
 
     public static function current()

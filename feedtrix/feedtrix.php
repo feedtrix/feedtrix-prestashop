@@ -26,7 +26,7 @@ require_once __DIR__ . '/classes/FeedTrixResponse.php';
 
 class FeedTrix extends Module
 {
-    public const VERSION = '1.0.1';
+    public const VERSION = '1.4.0';
 
     /** FeedTrix API message languages (Accept-Language); the API picks the best available one, English by default. */
     public const API_LANGUAGES = ['pl', 'en', 'de', 'es', 'fr', 'it'];
@@ -57,7 +57,7 @@ class FeedTrix extends Module
     {
         $this->name = 'feedtrix';
         $this->tab = 'seo';
-        $this->version = '1.0.1';
+        $this->version = '1.4.0';
         $this->author = 'FeedTrix';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -113,7 +113,7 @@ class FeedTrix extends Module
         return FeedTrixAttribution::uninstallDb() && parent::uninstall();
     }
 
-    // --- routes: /llms.txt, /llms-full.txt, /llms-full/{n}.txt and /{IndexNow key}.txt (require friendly URLs) ---
+    // --- routes: /llms.txt, /llms-full.txt, /llms-full/{n}.txt, /.well-known/ard.json and /{IndexNow key}.txt (require friendly URLs) ---
 
     public function hookModuleRoutes()
     {
@@ -122,6 +122,11 @@ class FeedTrix extends Module
         return [
             'module-feedtrix-llms' => ['controller' => 'llms', 'rule' => 'llms.txt', 'keywords' => [], 'params' => $params + ['file' => 'llms']],
             'module-feedtrix-llms-full' => ['controller' => 'llms', 'rule' => 'llms-full.txt', 'keywords' => [], 'params' => $params + ['file' => 'full']],
+            // Agentic Resource Discovery: MCP server and llms.txt files for AI agents
+            'module-feedtrix-ard' => ['controller' => 'llms', 'rule' => '.well-known/ard.json', 'keywords' => [], 'params' => $params + ['file' => 'ard']],
+            // Universal Commerce Protocol profile (served directly: the spec forbids redirects) and instructions for AI agents
+            'module-feedtrix-ucp' => ['controller' => 'llms', 'rule' => '.well-known/ucp', 'keywords' => [], 'params' => $params + ['file' => 'ucp']],
+            'module-feedtrix-agents' => ['controller' => 'llms', 'rule' => 'agents.md', 'keywords' => [], 'params' => $params + ['file' => 'agents']],
             'module-feedtrix-llms-page' => [
                 'controller' => 'llms',
                 'rule' => 'llms-full/{page}.txt',
@@ -365,6 +370,8 @@ class FeedTrix extends Module
             }
             FeedTrixLlms::purgeLocal();
             $notice = ['ok' => true, 'message' => $this->l('Settings saved.')];
+        } elseif (Tools::isSubmit('feedtrixRefresh')) {
+            FeedTrixSettings::set('SUMMARY', '');
         }
 
         $output = '';
@@ -397,13 +404,109 @@ class FeedTrix extends Module
             'ftx_old' => $notice && !$notice['ok'] ? $old : [],
             'ftx_features' => $features,
             'ftx_llms_url' => FeedTrixSettings::shopUrl() . '/llms.txt',
+            'ftx_feed_google' => FeedTrixSettings::endpoint() . '/shops/' . FeedTrixSettings::storeKey() . '/feeds/google.xml',
+            'ftx_feed_meta' => FeedTrixSettings::endpoint() . '/shops/' . FeedTrixSettings::storeKey() . '/feeds/meta.xml',
+            'ftx_feed_acp' => FeedTrixSettings::endpoint() . '/shops/' . FeedTrixSettings::storeKey() . '/feeds/acp.jsonl',
+            'ftx_commerce_url' => FeedTrixSettings::panelUrl() ? FeedTrixSettings::panelUrl() . 'ai-shopping' : '',
             'ftx_domain' => (string) parse_url(FeedTrixSettings::shopUrl(), PHP_URL_HOST),
             'ftx_preview' => $this->previewProduct(),
             'ftx_friendly_urls' => (bool) Configuration::get('PS_REWRITING_SETTINGS'),
             'ftx_icon' => $this->_path . 'logo.png',
         ]);
 
+        if ($connected) {
+            $this->context->controller->addCSS($this->_path . 'views/css/feedtrix.css');
+            $tab = 'settings' === Tools::getValue('ftx_tab') ? 'settings' : 'overview';
+            $this->context->smarty->assign([
+                'ftx_tab' => $tab,
+                'ftx_tab_overview' => $this->configUrl(),
+                'ftx_tab_settings' => $this->configUrl() . '&ftx_tab=settings',
+                'ftx_summary' => $this->summaryView(),
+                'ftx_audit_url' => preg_replace('#//api\\.#', '//', FeedTrixSettings::endpoint()) . '/' . ('pl' === self::apiLanguage() ? 'pl' : 'en') . '/audit/' . (string) parse_url(FeedTrixSettings::shopUrl(), PHP_URL_HOST),
+                'ftx_shop_url' => FeedTrixSettings::shopUrl(),
+                'ftx_version' => self::VERSION,
+            ]);
+
+            return $output . $this->display(__FILE__, 'views/templates/admin/connected.tpl');
+        }
+
         return $output . $this->display(__FILE__, 'views/templates/admin/configure.tpl');
+    }
+
+    /**
+     * Store summary from FeedTrix (plan, catalog, AI bots, AI shopping readiness) for the Overview tab,
+     * cached for 2 minutes; null when FeedTrix does not respond.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function summary()
+    {
+        $cached = json_decode((string) FeedTrixSettings::get('SUMMARY', ''), true);
+        if (is_array($cached) && isset($cached['at'], $cached['data']) && time() - (int) $cached['at'] < 120) {
+            return $cached['data'];
+        }
+        $response = FeedTrixApi::signedPost('/plugin/summary', [], 5);
+        if (200 !== $response['status'] || !is_array($response['data'])) {
+            return null;
+        }
+        FeedTrixSettings::set('SUMMARY', json_encode(['at' => time(), 'data' => $response['data']]));
+
+        return $response['data'];
+    }
+
+    /** Summary with numbers and dates formatted for the template. */
+    private function summaryView()
+    {
+        $s = $this->summary();
+        if (null === $s) {
+            return null;
+        }
+        $num = function ($value) {
+            return number_format((float) $value, 0, ',', ' ');
+        };
+        $date = function ($iso, $format) {
+            return $iso ? date($format, strtotime((string) $iso)) : '';
+        };
+        $p = isset($s['products']) && is_array($s['products']) ? $s['products'] : [];
+        $total = isset($p['total']) ? (int) $p['total'] : 0;
+        $limit = isset($p['limit']) ? (int) $p['limit'] : 0;
+        $skipped = isset($p['skipped']) ? (int) $p['skipped'] : 0;
+        $bots = isset($s['bots']) && is_array($s['bots']) ? $s['bots'] : [];
+        $byBot = isset($bots['by_bot']) && is_array($bots['by_bot']) ? $bots['by_bot'] : [];
+        $top = $byBot ? max(1, (int) $byBot[0]['hits']) : 1;
+        foreach ($byBot as $i => $bot) {
+            $byBot[$i]['width'] = (int) round(max(4, (int) $bot['hits'] / $top * 100));
+        }
+        $commerce = isset($s['commerce']) && is_array($s['commerce']) ? $s['commerce'] : [];
+        $pct = isset($commerce['percent']) ? (int) $commerce['percent'] : 0;
+        $circle = 2 * 3.1416 * 26;
+
+        return [
+            'plan' => isset($s['plan']) ? (string) $s['plan'] : '',
+            'active' => !empty($s['active']),
+            'paid_until' => $date(isset($s['paid_until']) ? $s['paid_until'] : null, 'd.m.Y'),
+            'last_sync' => $date(isset($s['last_sync_at']) ? $s['last_sync_at'] : null, 'd.m H:i'),
+            'total' => $num($total),
+            'limit' => $num($limit),
+            'skipped' => $skipped,
+            'skipped_label' => $num($skipped),
+            'over_limit' => $skipped > 0 || $total > $limit,
+            'bar' => $limit > 0 ? (int) round(max(2, min(100, $total / $limit * 100))) : 0,
+            'bots_7d' => $num(isset($bots['total_7d']) ? $bots['total_7d'] : 0),
+            'mcp_reads' => (int) (isset($bots['mcp_reads_7d']) ? $bots['mcp_reads_7d'] : 0),
+            'llms_fetches' => (int) (isset($bots['llms_fetches_30d']) ? $bots['llms_fetches_30d'] : 0),
+            'by_bot' => $byBot,
+            'pct' => $pct,
+            'ring' => $pct >= 80 ? 'ring-ok' : ($pct >= 50 ? 'ring-warn' : 'ring-bad'),
+            'circle' => $circle,
+            'offset' => $circle * (1 - $pct / 100),
+            'exportable' => (int) (isset($commerce['exportable']) ? $commerce['exportable'] : 0),
+            'commerce_total' => (int) (isset($commerce['total']) ? $commerce['total'] : 0),
+            'issues' => isset($commerce['issues']) && is_array($commerce['issues']) ? $commerce['issues'] : [],
+            'ai_orders' => (int) (isset($s['ai_orders_month']) ? $s['ai_orders_month'] : 0),
+            'indexnow' => $num(isset($s['indexnow_urls']) ? $s['indexnow_urls'] : 0),
+            'feeds' => isset($s['feeds']) && is_array($s['feeds']) ? array_filter($s['feeds']) : [],
+        ];
     }
 
     /** Full URL of the module configuration (forms). */

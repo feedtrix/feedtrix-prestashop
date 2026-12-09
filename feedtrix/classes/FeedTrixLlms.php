@@ -41,6 +41,15 @@ class FeedTrixLlms
         if ('full' === $file) {
             return 'llms-full.txt';
         }
+        if ('ard' === $file) {
+            return 'ard.json';
+        }
+        if ('ucp' === $file) {
+            return 'ucp';
+        }
+        if ('agents' === $file) {
+            return 'agents.md';
+        }
         if (preg_match('/^full-([1-9][0-9]{0,3})$/', (string) $file, $m)) {
             return 'llms-full/' . $m[1] . '.txt';
         }

@@ -122,6 +122,20 @@
     </section>
 
     <section class="feedtrix-card">
+      <h2>{l s="AI shopping: ChatGPT, Google and Meta" mod='feedtrix'}</h2>
+      <p class="help-block">{l s="Product feeds for ChatGPT shopping results, Google Merchant Center (free listings, AI Mode) and the Meta catalog (Meta AI shopping assistant Muse, Facebook, Instagram). FeedTrix updates them on every price and stock change. Customers buy in your store." mod='feedtrix'}</p>
+      <dl class="feedtrix-facts">
+        <dt>{l s="Google Merchant Center (XML):" mod='feedtrix'}</dt><dd><code>{$ftx_feed_google|escape:'html':'UTF-8'}</code></dd>
+        <dt>{l s="ChatGPT (JSONL):" mod='feedtrix'}</dt><dd><code>{$ftx_feed_acp|escape:'html':'UTF-8'}</code></dd>
+        <dt>{l s="Meta: Facebook, Instagram, Meta AI (XML):" mod='feedtrix'}</dt><dd><code>{$ftx_feed_meta|escape:'html':'UTF-8'}</code></dd>
+      </dl>
+      <p class="help-block">{l s="Brand and EAN of your products increase the chance of being shown." mod='feedtrix'}</p>
+      {if $ftx_commerce_url}
+        <div class="feedtrix-actions"><a class="btn feedtrix-btn" href="{$ftx_commerce_url|escape:'html':'UTF-8'}" target="_blank" rel="noopener">{l s="Check catalog readiness" mod='feedtrix'}</a></div>
+      {/if}
+    </section>
+
+    <section class="feedtrix-card">
       <h2>{l s="Working in your store" mod='feedtrix'}</h2>
       <div class="feedtrix-tiles">
         {foreach $ftx_features as $feature}

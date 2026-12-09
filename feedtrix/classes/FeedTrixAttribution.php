@@ -24,7 +24,7 @@ class FeedTrixAttribution
     public const TABLE = 'feedtrix_order';
 
     /** @var string[] */
-    public static $domains = ['chatgpt.com', 'openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com'];
+    public static $domains = ['chatgpt.com', 'openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com', 'meta.ai'];
 
     /** @var string[] */
     private static $media = ['llms_txt', 'llms_full', 'json_ld', 'mcp', 'organic_ai_referral'];

@@ -23,6 +23,7 @@ The `feedtrix/` module for PrestaShop 8.0–9.x (PHP 7.2+). It works the same wa
 - **Webhooks** for product changes: create, update, delete, stock and specific prices. Sent in batches after the
   request ends, with a price and availability snapshot.
 - **AI bot statistics**: hourly counters sent every hour.
+- **AI shopping** (configuration page): feed URLs for Google Merchant Center (XML), ChatGPT (JSONL) and the Meta catalog (XML: Facebook, Instagram, Meta AI) served by FeedTrix; the export includes manufacturer, MPN, EAN13, UPC and ISBN.
 - **Public catalog** for FeedTrix (only active products visible in the store). No Webservice keys are needed.
 
 ## Store URLs

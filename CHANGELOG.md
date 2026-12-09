@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.4.0
+
+- Meta catalog feed (XML) for Facebook, Instagram and the Meta AI shopping assistant (Muse), shown with the other feed URLs.
+- Sales from AI: visits from Meta AI (meta.ai) are recognized.
+- AI bot statistics: Meta-ExternalFetcher and meta-webindexer (Meta AI) are counted.
+
+## 1.3.0
+
+- Module page like the Shoper app: Overview tab (plan, products in AI and the plan limit, AI bots and agents, AI shopping readiness, orders from AI, catalog gaps, feed URLs) and Settings tab with feature switches.
+
+## 1.2.0
+
+- /.well-known/ard.json (Agentic Resource Discovery): AI agents and Google Lighthouse find the store's MCP server and /llms.txt files.
+- /agents.md: instructions for AI shopping agents.
+- /.well-known/ucp: Universal Commerce Protocol profile (catalog search and lookup over MCP).
+
+## 1.1.0
+
+- AI shopping: the configuration page shows the product feed URLs for Google Merchant Center (XML) and ChatGPT (JSONL), with a link to the catalog readiness check in the FeedTrix panel.
+- Product export sends the manufacturer, MPN, UPC and ISBN, so the feeds include the brand and product identifiers.
+
 ## 1.0.1
 
 - PrestaShop Addons validator fixes: escaped admin template output, license headers, .htaccess, no Context::getContext() in classes, phpstan level 5 clean.
