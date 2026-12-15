@@ -41,7 +41,7 @@ The `feedtrix/` module for PrestaShop 8.0–9.x (PHP 7.2+). It works the same wa
 | `…&controller=purge` | POST from FeedTrix: remove local `/llms.txt` and JSON-LD copies (HMAC signature) |
 | `…&controller=settings` | GET/POST from FeedTrix: switches and copy lifetimes (HMAC signature) |
 
-The contract is documented at developer.feedtrix.com. The `.zip` package contains no keys: the store connects with the
+The contract is documented at [developer.feedtrix.com](https://developer.feedtrix.com/en). The `.zip` package contains no keys: the store connects with the
 keys entered in the module configuration. Release: a `vX.Y.Z` tag matching `$this->version`; the workflow builds
 `feedtrix.zip`.
 
@@ -51,3 +51,11 @@ keys entered in the module configuration. Release: a `vX.Y.Z` tag matching `$thi
 - [ ] multistore (settings saved in the current shop context),
 - [ ] nginx servers without PrestaShop rules for `*.txt` (the file must reach `index.php`),
 - [ ] products with combinations (price and stock computed for the base product).
+
+## Links
+
+- [FeedTrix](https://feedtrix.com)
+- [PrestaShop integration and installation guide](https://feedtrix.com/integrations/prestashop)
+- [Developer documentation (API, webhooks, MCP)](https://developer.feedtrix.com/en)
+- [Free AI readiness audit for online stores](https://feedtrix.com/ai-audit)
+- Contact: contact@feedtrix.com
