@@ -49,6 +49,18 @@
       </li>
       {/foreach}
     </ul>
+    <h3 class="toggles-head">{l s="Product feeds" mod='feedtrix'}</h3>
+    <p class="muted small">{l s="Feeds are served by FeedTrix. A feed that is off returns 404 at its address." mod='feedtrix'}</p>
+    <ul class="toggles">
+      {foreach $ftx_feed_features as $key => $feature}
+      <li>
+        <label for="ftx-set-{$key|escape:'html':'UTF-8'}">
+          <span><b>{$feature.title|escape:'html':'UTF-8'}</b><br><span class="muted small">{$feature.description|escape:'html':'UTF-8'}</span></span>
+          <input type="checkbox" class="switch" id="ftx-set-{$key|escape:'html':'UTF-8'}" name="{$key|escape:'html':'UTF-8'}" value="1" {if $feature.on}checked{/if}>
+        </label>
+      </li>
+      {/foreach}
+    </ul>
     <button type="submit" name="feedtrixSettings" class="btn">{l s="Save settings" mod='feedtrix'}</button>
   </form>
 </section>
@@ -100,6 +112,7 @@
     <span class="stat-value">{if $ftx_features.attribution.on}{$s.ai_orders|intval}{else}–{/if}</span>
     <span class="stat-sub">{if !$ftx_features.attribution.on}{l s="Tracking off in Settings" mod='feedtrix'} · {/if}{l s="%s changes submitted to Bing" sprintf=[$s.indexnow] mod='feedtrix'}</span>
   </div>
+  <p class="muted small">{l s="Traffic from AI assistants usually starts after a few weeks: AI bots visit the store first, and only later do assistants start recommending products and sending customers." mod='feedtrix'}</p>
 </section>
 
 <div class="grid2">
@@ -143,7 +156,7 @@
     </div>
     <div class="check">
       <span class="ico g-pink" style="width:34px;height:34px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg></span>
-      <div><b>{l s="AI shopping" mod='feedtrix'}</b>{if $s && $s.feeds}<span class="state ok">{l s="Feeds ready" mod='feedtrix'}</span>{else}<span class="state warn">{l s="Preparing" mod='feedtrix'}</span>{/if}<small>{l s="ChatGPT, Google Merchant and Meta." mod='feedtrix'}</small></div>
+      <div><b>{l s="AI shopping" mod='feedtrix'}</b>{if $s && $s.feeds_off}<span class="state">{l s="Off in Settings" mod='feedtrix'}</span>{elseif $s && $s.feeds}<span class="state ok">{l s="Feeds ready" mod='feedtrix'}</span>{else}<span class="state warn">{l s="Preparing" mod='feedtrix'}</span>{/if}<small>{l s="ChatGPT, Google Merchant and Meta." mod='feedtrix'}</small></div>
     </div>
   </div>
 </section>

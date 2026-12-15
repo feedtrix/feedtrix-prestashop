@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+
+- "AI-ready store" badge in the store footer with a link to the public AI readiness report (off by default, switch in Settings and in the FeedTrix panel).
+- Settings: separate switches for the product feeds (Google Merchant Center with UCP checkout, ChatGPT, Meta). FeedTrix serves the feeds, so the switches are saved in FeedTrix; a feed that is off returns 404 and the Google switch also turns off the store UCP profile.
+- Price and stock changes are sent to FeedTrix after the response to the customer (PHP-FPM), so saving an order does not wait for FeedTrix.
+
 ## 1.5.0
 
 - WebMCP: tools for AI agents in the browser (search products, product details, categories, compare, cart, discount codes, checkout page). The agent never pays: the customer confirms the order. New switch in Settings, on by default.

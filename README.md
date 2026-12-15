@@ -19,6 +19,7 @@ The `feedtrix/` module for PrestaShop 8.0–9.x (PHP 7.2+). It works the same wa
 - **WebMCP** (`displayBeforeBodyClosingTag`, `views/js/webmcp.js`, controller `webmcp`): tools for AI agents in the browser
   (`document.modelContext`): product search, details, categories, compare, cart and discount codes in the customer's own
   session (cart changes need the shop token). `go_to_checkout` only opens checkout: the customer always pays. On by default.
+- **"AI-ready store" badge** (`displayBeforeBodyClosingTag`, class `FeedTrixBadge`): link to the public AI readiness report at the bottom of the store, off by default
 - **Sales from AI**:
   - a script before `</body>` stores the visit source in the `ft_ai_source` cookie for 30 days;
   - when an order is placed (`actionValidateOrder`), the source goes to the `feedtrix_order` table;

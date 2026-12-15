@@ -1,6 +1,6 @@
 <?php
 
-// Wygenerowane przez plugins/tools/prestashop-i18n.py: nie edytuj ręcznie.
+// Generated file, do not edit.
 global $_MODULE;
 $_MODULE = [];
 $_MODULE['<{feedtrix}prestashop>configure_de89730aa14cd2cc177c46881b982639'] = '/llms.txt i JSON-LD z Twojego katalogu, aktualizowane po każdej zmianie ceny lub stanu.';
@@ -67,6 +67,7 @@ $_MODULE['<{feedtrix}prestashop>connected_69e7c18111d97be7fae4b89ef16d0940'] = '
 $_MODULE['<{feedtrix}prestashop>connected_42ae25231906c83927831e0ef7c317ac'] = 'Odłącz';
 $_MODULE['<{feedtrix}prestashop>connected_d6b1f689979c7dac5d4caa868b538d63'] = 'Odłączyć sklep od FeedTrix?';
 $_MODULE['<{feedtrix}prestashop>connected_4b9a4a978d196166c68c039c8aeb2282'] = 'Konto FeedTrix';
+$_MODULE['<{feedtrix}prestashop>connected_d3697f795b8ea98073e705077b7ef82a'] = 'Feedy udostępnia FeedTrix. Wyłączony feed zwraca 404 pod swoim adresem.';
 $_MODULE['<{feedtrix}prestashop>connected_7dc62d54d1d25377ae0ccfcf858a334c'] = 'Feedy gotowe';
 $_MODULE['<{feedtrix}prestashop>connected_8c51593aac753db2d891bc738d353224'] = 'Braki, które obniżają widoczność w ChatGPT i Google';
 $_MODULE['<{feedtrix}prestashop>connected_58789a500ad4560e79cbc100b31d96df'] = 'W ChatGPT otwórz Business Hub, przejmij i zweryfikuj profil firmy, a w sekcji Products dodaj hostowany feed z tym adresem.';
@@ -81,6 +82,7 @@ $_MODULE['<{feedtrix}prestashop>connected_3b878279a04dc47d60932cb294d96259'] = '
 $_MODULE['<{feedtrix}prestashop>connected_0b6cbdf7ad2928078f1600a3e8979485'] = 'Plan';
 $_MODULE['<{feedtrix}prestashop>connected_ad866f19a13c5386d2ec6df246dcbfac'] = 'Przygotowujemy';
 $_MODULE['<{feedtrix}prestashop>connected_98d1c2dd94ecccca4f7395eae2509cfb'] = 'Zmiany cen i stanów w kilka sekund.';
+$_MODULE['<{feedtrix}prestashop>connected_ffe10349f405571fd98496554a20c2ba'] = 'Feedy produktów';
 $_MODULE['<{feedtrix}prestashop>connected_2499059dd6d8fca54a51c9e263bf3fb6'] = 'Feedy produktów dla ChatGPT, Google i Meta';
 $_MODULE['<{feedtrix}prestashop>connected_2a18a7dea3a53fb015c824ed0e82342a'] = 'Przekroczony limit produktów';
 $_MODULE['<{feedtrix}prestashop>connected_a2d5003f27612d6705c7b8f84cf28697'] = 'Lista produktów: panel FeedTrix → Zakupy w AI.';
@@ -104,6 +106,7 @@ $_MODULE['<{feedtrix}prestashop>connected_52eb43485175b27d516a58a137af2d9a'] = '
 $_MODULE['<{feedtrix}prestashop>connected_a2d9a6c7190b3795d36582db4aa5970d'] = 'Te same ustawienia znajdziesz w panelu FeedTrix.';
 $_MODULE['<{feedtrix}prestashop>connected_2f348c619301e50a15fcad270001d7c2'] = 'To główna funkcja modułu. Bez niej Google i AI nie zobaczą parametrów ani FAQ Twoich produktów.';
 $_MODULE['<{feedtrix}prestashop>connected_e8621cb6528a07590379a5a992bb055b'] = 'Śledzenie wyłączone w Ustawieniach';
+$_MODULE['<{feedtrix}prestashop>connected_1ae91b847ed70d900d761862de06413f'] = 'Ruch z asystentów AI zwykle pojawia się po kilku tygodniach: najpierw sklep odwiedzają boty AI, a dopiero potem asystenci zaczynają polecać produkty i przysyłać klientów.';
 $_MODULE['<{feedtrix}prestashop>connected_a6cc3bc314bcf0757a7f4fccc4def614'] = 'Włącz przyjazne adresy URL (Preferencje → Ruch i SEO), aby działały /llms.txt i plik klucza IndexNow.';
 $_MODULE['<{feedtrix}prestashop>connected_741491b4ae77977f9d734a31e5d03bba'] = 'Co poprawić w katalogu';
 $_MODULE['<{feedtrix}prestashop>connected_ec1fd0372ecd8c8fd027be69896f920e'] = 'Kto czyta Twój sklep';
@@ -114,20 +117,30 @@ $_MODULE['<{feedtrix}prestashop>connected_cb26add146cdcd4052659004176f18d7'] = '
 $_MODULE['<{feedtrix}prestashop>connected_d33f6d3c1ba22b1eb2ae0c47dd43c0c8'] = 'robots.txt, mapa strony, dane strukturalne i to, co widzą boty AI';
 $_MODULE['<{feedtrix}prestashop>connected_3d4b66de45a46c87a993d91fe6d682dc'] = 'do %s';
 $_MODULE['<{feedtrix}prestashop>feedtrix_6052f9c164a565c9b45d3774f4860dfb'] = 'Plik dla botów AI z Twoim katalogiem, serwowany z Twojej domeny.';
+$_MODULE['<{feedtrix}prestashop>feedtrix_5ebf7b3c56347f69b27ac1eb5b815201'] = 'Mała odznaka na dole sklepu z linkiem do publicznego raportu gotowości na AI w FeedTrix. Klienci widzą, że sklep jest przygotowany na ChatGPT i Gemini.';
 $_MODULE['<{feedtrix}prestashop>feedtrix_bb2c3dbbb7c4120e31714db3e6746782'] = 'Widoczna zakładka z pytaniami i odpowiedziami przygotowanymi przez FeedTrix.';
 $_MODULE['<{feedtrix}prestashop>feedtrix_ece05598d90d83bed72255f7699aac7a'] = 'Agenci AI w przeglądarce mogą wyszukiwać produkty i dodawać je do koszyka przez narzędzia sklepu zamiast klikania. Płatność zawsze potwierdza klient.';
 $_MODULE['<{feedtrix}prestashop>feedtrix_722a49bce21e3782f4ab60f433850d9c'] = 'Statystyki botów AI';
+$_MODULE['<{feedtrix}prestashop>feedtrix_c88bba62a3da4322ac6da36595fdec29'] = 'Sklep gotowy na AI';
 $_MODULE['<{feedtrix}prestashop>feedtrix_316de724a763b83f7fcd4607f39fcf92'] = 'Dodaje opisy AI, parametry i FAQ do danych produktu czytanych przez AI i wyszukiwarki.';
+$_MODULE['<{feedtrix}prestashop>feedtrix_aeb70ca2bcc6b5c092bfcb4918872b40'] = 'Feed ChatGPT (ACP)';
 $_MODULE['<{feedtrix}prestashop>feedtrix_1ed1ef631938bd00016e56a0d669b4e9'] = 'Liczy wizyty botów AI (bez danych osobowych) i co godzinę wysyła je do FeedTrix.';
 $_MODULE['<{feedtrix}prestashop>feedtrix_0bf4731144fcfae3424769ecdcb611d3'] = 'Wpisz Store Key (ftx_…) i klucz API z panelu FeedTrix.';
 $_MODULE['<{feedtrix}prestashop>feedtrix_be2ed4ed1e7a8f5036223a6398a6b063'] = 'Dane strukturalne FeedTrix (JSON-LD) na stronach produktów';
 $_MODULE['<{feedtrix}prestashop>feedtrix_0d429eeec56dc9b49adbaf45468f11f4'] = 'FeedTrix: optymalizacja sklepu pod wyszukiwarki AI (AEO)';
+$_MODULE['<{feedtrix}prestashop>feedtrix_7c56955fb8c37f86d41544375ec4954b'] = 'Feed Google Merchant Center (zakupy przez UCP)';
 $_MODULE['<{feedtrix}prestashop>feedtrix_6e59b47ba974406e342ab0f805216429'] = 'Oznacza opłacone zamówienia klientów, którzy w ciągu ostatnich 30 dni przyszli od asystentów AI.';
+$_MODULE['<{feedtrix}prestashop>feedtrix_8c5593b983bfff0c3bb973d4e4241b3c'] = 'Feed Meta (Facebook, Instagram, Meta AI)';
 $_MODULE['<{feedtrix}prestashop>feedtrix_14865242c493851fc84897024e045d09'] = 'Optymalizuje sklep pod wyszukiwarki AI (AEO): webhooki cen i stanów, dynamiczny plik /llms.txt, statystyki botów AI i IndexNow.';
+$_MODULE['<{feedtrix}prestashop>feedtrix_84f6c40e0208b16db803eac1bfd66b48'] = 'Feed katalogu produktów do Meta Commerce Manager.';
+$_MODULE['<{feedtrix}prestashop>feedtrix_380bc87ed1fba2a69a7f0ca87eb367be'] = 'Feed produktów do ChatGPT Business Hub. Zakupy w ChatGPT są na razie dostępne tylko w USA.';
+$_MODULE['<{feedtrix}prestashop>feedtrix_7c2d74aedc7e8c61cbaff89dbbcd393f'] = 'Feed produktów do Google Merchant Center z atrybutem native_commerce oraz profil UCP sklepu.';
 $_MODULE['<{feedtrix}prestashop>feedtrix_9ea54b1d9546728548c1f97e8a610898'] = 'Pytania i odpowiedzi';
 $_MODULE['<{feedtrix}prestashop>feedtrix_9248f4bf87e449ca3a14001eeb749aa5'] = 'Sprzedaż z AI (atrybucja zamówień)';
 $_MODULE['<{feedtrix}prestashop>feedtrix_dbd75305ad22670e8d69d36aa8268c72'] = 'Serwuj /llms.txt';
+$_MODULE['<{feedtrix}prestashop>feedtrix_c79bc6016c43febcde73bcf29e01de89'] = 'Ustawienia zapisane, ale FeedTrix nie odpowiedział, więc przełączniki feedów się nie zmieniły. Spróbuj ponownie za chwilę.';
 $_MODULE['<{feedtrix}prestashop>feedtrix_9a7e58ee13cb727cb7c4acc68f4cafe5'] = 'Ustawienia zostały zapisane.';
+$_MODULE['<{feedtrix}prestashop>feedtrix_794589dc048a49dde964ae40a4f2783b'] = 'Pokazuj odznakę „Sklep gotowy na AI” w stopce';
 $_MODULE['<{feedtrix}prestashop>feedtrix_a94da203793f525401d237e4200092e8'] = 'Pokazuj zakładkę z pytaniami i odpowiedziami na stronach produktów';
 $_MODULE['<{feedtrix}prestashop>feedtrix_7f4f384214da675576fc4269a71bf854'] = 'Narzędzia dla agentów AI w przeglądarce (WebMCP)';
 $_MODULE['<{feedtrix}prestashop>feedtrix_dd7a9723faf496384df9fbe2e685739e'] = 'Nieoczekiwana odpowiedź FeedTrix.';

@@ -20,13 +20,14 @@ require_once __DIR__ . '/classes/FeedTrixWebhooks.php';
 require_once __DIR__ . '/classes/FeedTrixLlms.php';
 require_once __DIR__ . '/classes/FeedTrixJsonLd.php';
 require_once __DIR__ . '/classes/FeedTrixAttribution.php';
+require_once __DIR__ . '/classes/FeedTrixBadge.php';
 require_once __DIR__ . '/classes/FeedTrixBotTracker.php';
 require_once __DIR__ . '/classes/FeedTrixOnboarding.php';
 require_once __DIR__ . '/classes/FeedTrixResponse.php';
 
 class FeedTrix extends Module
 {
-    public const VERSION = '1.5.0';
+    public const VERSION = '1.6.0';
 
     /** FeedTrix API message languages (Accept-Language); the API picks the best available one, English by default. */
     public const API_LANGUAGES = ['pl', 'en', 'de', 'es', 'fr', 'it'];
@@ -57,7 +58,7 @@ class FeedTrix extends Module
     {
         $this->name = 'feedtrix';
         $this->tab = 'seo';
-        $this->version = '1.5.0';
+        $this->version = '1.6.0';
         $this->author = 'FeedTrix';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -268,7 +269,7 @@ class FeedTrix extends Module
 
     public function hookDisplayBeforeBodyClosingTag()
     {
-        return FeedTrixAttribution::script() . $this->webMcpScript();
+        return FeedTrixBadge::html() . FeedTrixAttribution::script() . $this->webMcpScript();
     }
 
     /** WebMCP: config and the tools script (views/js/webmcp.js) for AI agents in the browser. */
@@ -344,6 +345,11 @@ class FeedTrix extends Module
                 'description' => $this->l('AI agents in the browser can search products and add them to the cart through store tools instead of clicking. The customer always confirms payment.'),
                 'icon' => 'webmcp',
             ],
+            'ai_badge' => [
+                'title' => $this->l('Show the "AI-ready store" badge in the footer'),
+                'description' => $this->l('A small badge at the bottom of the store with a link to your public AI readiness report on FeedTrix. Customers see that the store is prepared for ChatGPT and Gemini.'),
+                'icon' => 'ai_badge',
+            ],
         ];
     }
 
@@ -401,7 +407,16 @@ class FeedTrix extends Module
                 FeedTrixSettings::setEnabled($toggle, (bool) Tools::getValue($toggle));
             }
             FeedTrixLlms::purgeLocal();
-            $notice = ['ok' => true, 'message' => $this->l('Settings saved.')];
+            // feed switches: FeedTrix serves the feeds, so it stores them
+            $feeds = [];
+            foreach (self::FEED_KEYS as $feed) {
+                $feeds[$feed] = (bool) Tools::getValue($feed);
+            }
+            $response = FeedTrixApi::signedPost('/plugin/feeds', $feeds, 5);
+            FeedTrixSettings::set('SUMMARY', '');
+            $notice = 200 === $response['status']
+                ? ['ok' => true, 'message' => $this->l('Settings saved.')]
+                : ['ok' => false, 'message' => $this->l('Settings saved, but FeedTrix did not respond, so the feed switches were not changed. Try again in a moment.')];
         } elseif (Tools::isSubmit('feedtrixRefresh')) {
             FeedTrixSettings::set('SUMMARY', '');
         }
@@ -454,6 +469,7 @@ class FeedTrix extends Module
                 'ftx_tab_overview' => $this->configUrl(),
                 'ftx_tab_settings' => $this->configUrl() . '&ftx_tab=settings',
                 'ftx_summary' => $this->summaryView(),
+                'ftx_feed_features' => 'settings' === $tab ? $this->feedFeatures() : [],
                 'ftx_audit_url' => preg_replace('#//api\\.#', '//', FeedTrixSettings::endpoint()) . '/' . ('pl' === self::apiLanguage() ? 'pl' : 'en') . '/audit/' . (string) parse_url(FeedTrixSettings::shopUrl(), PHP_URL_HOST),
                 'ftx_shop_url' => FeedTrixSettings::shopUrl(),
                 'ftx_version' => self::VERSION,
@@ -488,11 +504,49 @@ class FeedTrix extends Module
     }
 
     /** Summary with numbers and dates formatted for the template. */
+    /** Feed switches (Google with UCP, ChatGPT, Meta), stored in FeedTrix */
+    const FEED_KEYS = ['feed_google', 'feed_acp', 'feed_meta'];
+
+    /**
+     * @param array|null $s summary from FeedTrix
+     *
+     * @return array<string, bool> on until FeedTrix says otherwise
+     */
+    private static function feedSwitches($s)
+    {
+        $saved = is_array($s) && isset($s['feed_switches']) && is_array($s['feed_switches']) ? $s['feed_switches'] : [];
+        $out = [];
+        foreach (self::FEED_KEYS as $key) {
+            $out[$key] = isset($saved[$key]) ? (bool) $saved[$key] : true;
+        }
+
+        return $out;
+    }
+
+    /** Feed switches for the Settings tab: title, description, state. */
+    private function feedFeatures()
+    {
+        $on = self::feedSwitches($this->summary());
+
+        return [
+            'feed_google' => ['title' => $this->l('Google Merchant Center feed (checkout through UCP)'), 'description' => $this->l('Product feed for Google Merchant Center with the native_commerce attribute, and the store UCP profile.'), 'on' => $on['feed_google']],
+            'feed_acp' => ['title' => $this->l('ChatGPT feed (ACP)'), 'description' => $this->l('Product feed for ChatGPT Business Hub. Shopping in ChatGPT is available only in the US for now.'), 'on' => $on['feed_acp']],
+            'feed_meta' => ['title' => $this->l('Meta feed (Facebook, Instagram, Meta AI)'), 'description' => $this->l('Product catalog feed for Meta Commerce Manager.'), 'on' => $on['feed_meta']],
+        ];
+    }
+
     private function summaryView()
     {
         $s = $this->summary();
         if (null === $s) {
             return null;
+        }
+        $switch = self::feedSwitches($s);
+        $feeds = [];
+        foreach (isset($s['feeds']) && is_array($s['feeds']) ? $s['feeds'] : [] as $name => $url) {
+            if ($url && (!isset($switch['feed_' . $name]) || $switch['feed_' . $name])) {
+                $feeds[$name] = $url;
+            }
         }
         $num = function ($value) {
             return number_format((float) $value, 0, ',', ' ');
@@ -538,7 +592,8 @@ class FeedTrix extends Module
             'issues' => isset($commerce['issues']) && is_array($commerce['issues']) ? $commerce['issues'] : [],
             'ai_orders' => (int) (isset($s['ai_orders_month']) ? $s['ai_orders_month'] : 0),
             'indexnow' => $num(isset($s['indexnow_urls']) ? $s['indexnow_urls'] : 0),
-            'feeds' => isset($s['feeds']) && is_array($s['feeds']) ? array_filter($s['feeds']) : [],
+            'feeds' => $feeds,
+            'feeds_off' => !array_filter($switch),
         ];
     }
 

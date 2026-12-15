@@ -27,14 +27,15 @@ class FeedTrixSettings
         'json_ld' => ['JSONLD', 1],
         'faq_tab' => ['FAQ', 0],
         'webmcp' => ['WEBMCP', 1],
+        'ai_badge' => ['BADGE', 0], // link in the store footer: off until the owner turns it on
     ];
 
-    /** @var string[] klucze Configuration usuwane przy odinstalowaniu */
+    /** @var string[] Configuration keys removed on uninstall */
     public static $keys = [
         'FEEDTRIX_ENDPOINT', 'FEEDTRIX_SHOP_ID', 'FEEDTRIX_API_KEY', 'FEEDTRIX_INDEXNOW_KEY',
-        'FEEDTRIX_LLMS', 'FEEDTRIX_BOTS', 'FEEDTRIX_ATTRIBUTION', 'FEEDTRIX_JSONLD', 'FEEDTRIX_FAQ', 'FEEDTRIX_WEBMCP',
+        'FEEDTRIX_LLMS', 'FEEDTRIX_BOTS', 'FEEDTRIX_ATTRIBUTION', 'FEEDTRIX_JSONLD', 'FEEDTRIX_FAQ', 'FEEDTRIX_WEBMCP', 'FEEDTRIX_BADGE',
         'FEEDTRIX_PRODUCT_TTL', 'FEEDTRIX_LLMS_TTL', 'FEEDTRIX_JSONLD_GEN', 'FEEDTRIX_LLMS_PAGES', 'FEEDTRIX_ACCOUNT',
-        'FEEDTRIX_NONCE', 'FEEDTRIX_REMOTE_CONFIG', 'FEEDTRIX_LLMS_STALE', // starsze wersje
+        'FEEDTRIX_NONCE', 'FEEDTRIX_REMOTE_CONFIG', 'FEEDTRIX_LLMS_STALE', // older versions
         'FEEDTRIX_BOT_HITS', 'FEEDTRIX_BOT_SENT_AT', 'FEEDTRIX_SUMMARY',
     ];
 
@@ -151,6 +152,11 @@ class FeedTrixSettings
         return self::enabled('webmcp');
     }
 
+    public static function badgeEnabled()
+    {
+        return self::enabled('ai_badge');
+    }
+
     public static function faqTabEnabled()
     {
         return self::enabled('faq_tab');
@@ -194,7 +200,7 @@ class FeedTrixSettings
         }
         FeedTrixLlms::purgeLocal();
         if ($productTtl !== self::productTtl()) {
-            FeedTrixJsonLd::purgeAll(); // kopie zapisane ze starym czasem
+            FeedTrixJsonLd::purgeAll(); // copies saved with the old lifetime
         }
     }
 

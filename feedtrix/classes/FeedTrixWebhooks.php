@@ -47,6 +47,9 @@ class FeedTrixWebhooks
         if (!self::$queue) {
             return;
         }
+        if (function_exists('fastcgi_finish_request')) {
+            fastcgi_finish_request(); // the customer or employee already got the response
+        }
         try {
             self::doFlush();
         } catch (Throwable $e) {

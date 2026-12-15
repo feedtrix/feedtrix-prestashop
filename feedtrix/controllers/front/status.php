@@ -33,6 +33,7 @@ class FeedtrixStatusModuleFrontController extends ModuleFrontController
             'attribution' => FeedTrixSettings::attributionEnabled(),
             'json_ld' => FeedTrixSettings::jsonLdEnabled(),
             'webmcp' => FeedTrixSettings::webMcpEnabled(),
+            'ai_badge' => FeedTrixSettings::badgeEnabled(),
             'remote' => FeedTrixSettings::remoteState(), // switches and copy lifetimes, as in controller=settings
             'llms_full' => true,
             'hooks' => count(FeedTrix::$productHooks),
