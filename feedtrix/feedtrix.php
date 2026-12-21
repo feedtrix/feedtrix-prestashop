@@ -27,7 +27,7 @@ require_once __DIR__ . '/classes/FeedTrixResponse.php';
 
 class FeedTrix extends Module
 {
-    public const VERSION = '1.6.0';
+    public const VERSION = '1.6.1';
 
     /** FeedTrix API message languages (Accept-Language); the API picks the best available one, English by default. */
     public const API_LANGUAGES = ['pl', 'en', 'de', 'es', 'fr', 'it'];
@@ -58,7 +58,7 @@ class FeedTrix extends Module
     {
         $this->name = 'feedtrix';
         $this->tab = 'seo';
-        $this->version = '1.6.0';
+        $this->version = '1.6.1';
         $this->author = 'FeedTrix';
         $this->need_instance = 0;
         $this->bootstrap = true;

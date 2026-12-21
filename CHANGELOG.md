@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- The sign-up link in the module tells FeedTrix where the module was downloaded from (GitHub, FeedTrix panel or PrestaShop Addons), so we know which channel works. No store or customer data is sent.
+
 ## 1.6.0
 
 - "AI-ready store" badge in the store footer with a link to the public AI readiness report (off by default, switch in Settings and in the FeedTrix panel).

@@ -252,7 +252,19 @@ class FeedTrixSettings
             ? (isset($parts['scheme']) ? $parts['scheme'] : 'https') . '://panel.' . substr($host, 4) . (isset($parts['port']) ? ':' . $parts['port'] : '')
             : 'https://panel.feedtrix.com';
 
-        return $panel . '/register?utm_source=prestashop-module&utm_medium=plugin';
+        return $panel . '/register?utm_source=prestashop-module-' . self::channel() . '&utm_medium=plugin';
+    }
+
+    /**
+     * Where this copy of the module was downloaded from: channel.txt in the module folder
+     * ("panel" in the package from the FeedTrix panel, "addons" for PrestaShop Addons); no file = GitHub release.
+     */
+    public static function channel()
+    {
+        $file = dirname(__DIR__) . '/channel.txt';
+        $channel = is_file($file) ? strtolower(trim((string) file_get_contents($file))) : '';
+
+        return preg_match('/^[a-z]{1,20}$/', $channel) ? $channel : 'github';
     }
 
     /**
